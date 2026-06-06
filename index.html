@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shaktibard — Minted Digestive Blend</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Noto+Sans+Devanagari:wght@700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+
+:root {
+  --green: #2d5a1b;
+  --light-green: #7ab840;
+  --cream: #f6f1e6;
+  --dark: #0e1f08;
+  --text: #2a2010;
+}
+
+body {
+  background: var(--dark);
+  font-family: 'Lato', sans-serif;
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* ── HERO ── */
+.hero {
+  background: linear-gradient(160deg, #0e1f08, #1e4010, #0e1f08);
+  padding: 50px 24px 40px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '🌿';
+  position: absolute;
+  font-size: 180px;
+  opacity: 0.05;
+  top: -20px; left: -20px;
+}
+.hero::after {
+  content: '🌿';
+  position: absolute;
+  font-size: 180px;
+  opacity: 0.05;
+  bottom: -20px; right: -20px;
+  transform: rotate(180deg);
+}
+
+.hero-hindi {
+  font-family: 'Noto Sans Devanagari', sans-serif;
+  font-size: 28px;
+  font-weight: 900;
+  color: #d0f090;
+  letter-spacing: 3px;
+  line-height: 1;
+}
+
+.hero-brand {
+  font-family: 'Cinzel', serif;
+  font-size: 42px;
+  font-weight: 900;
+  color: #fff;
+  letter-spacing: 6px;
+  line-height: 1.1;
+  margin: 6px 0;
+  text-shadow: 0 0 30px rgba(120,200,40,0.4);
+}
+
+.hero-arrow {
+  font-size: 36px;
+  margin: 4px 0;
+  display: block;
+}
+
+.hero-sub {
+  font-size: 13px;
+  color: #8ac060;
+  letter-spacing: 4px;
+  font-style: italic;
+  margin-bottom: 20px;
+}
+
+.hero-tagline {
+  background: rgba(120,200,40,0.12);
+  border: 1px solid rgba(120,200,40,0.3);
+  border-radius: 30px;
+  display: inline-block;
+  padding: 8px 22px;
+  font-size: 12px;
+  color: #c0e880;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+/* ── PROBLEM SECTION ── */
+.problem {
+  background: var(--cream);
+  padding: 36px 24px;
+  text-align: center;
+}
+
+.problem h2 {
+  font-family: 'Cinzel', serif;
+  font-size: 20px;
+  color: var(--green);
+  margin-bottom: 20px;
+  letter-spacing: 1px;
+}
+
+.problem-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.problem-card {
+  background: #fff;
+  border: 1.5px solid #d0e0b0;
+  border-radius: 12px;
+  padding: 16px 12px;
+  text-align: center;
+}
+
+.problem-card .icon { font-size: 28px; display: block; margin-bottom: 6px; }
+.problem-card .label { font-size: 13px; font-weight: 700; color: var(--green); }
+.problem-card .desc { font-size: 11px; color: #6a5a4a; margin-top: 3px; line-height: 1.4; }
+
+.problem-note {
+  font-size: 12px;
+  color: #8a7a6a;
+  font-style: italic;
+}
+
+/* ── BENEFITS ── */
+.benefits {
+  background: linear-gradient(160deg, #0e1f08, #152d0a);
+  padding: 36px 24px;
+}
+
+.benefits h2 {
+  font-family: 'Cinzel', serif;
+  font-size: 18px;
+  color: #c0e880;
+  text-align: center;
+  letter-spacing: 2px;
+  margin-bottom: 24px;
+}
+
+.benefit-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 18px;
+  background: rgba(120,200,40,0.07);
+  border: 1px solid rgba(120,200,40,0.2);
+  border-radius: 12px;
+  padding: 14px;
+}
+
+.benefit-icon {
+  font-size: 28px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.benefit-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #d0f090;
+  margin-bottom: 3px;
+}
+
+.benefit-desc {
+  font-size: 12px;
+  color: #8ac060;
+  line-height: 1.5;
+}
+
+/* ── INGREDIENTS ── */
+.ingredients {
+  background: var(--cream);
+  padding: 36px 24px;
+}
+
+.ingredients h2 {
+  font-family: 'Cinzel', serif;
+  font-size: 18px;
+  color: var(--green);
+  text-align: center;
+  letter-spacing: 2px;
+  margin-bottom: 6px;
+}
+
+.ingredients-sub {
+  text-align: center;
+  font-size: 11px;
+  color: #8a7a6a;
+  margin-bottom: 20px;
+  font-style: italic;
+}
+
+.ingredient-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.ingredient-card {
+  background: #fff;
+  border: 1.5px solid #d0e0b0;
+  border-radius: 10px;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ingredient-card .num {
+  width: 24px; height: 24px;
+  background: var(--green);
+  color: #fff;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.ingredient-card .name {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--green);
+  line-height: 1.3;
+}
+
+.ingredient-card .hindi {
+  font-size: 10px;
+  color: #8a7a6a;
+}
+
+/* ── HOW TO USE ── */
+.howto {
+  background: var(--green);
+  padding: 36px 24px;
+  text-align: center;
+}
+
+.howto h2 {
+  font-family: 'Cinzel', serif;
+  font-size: 18px;
+  color: #d0f090;
+  letter-spacing: 2px;
+  margin-bottom: 24px;
+}
+
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 12px;
+  padding: 14px;
+  text-align: left;
+}
+
+.step-num {
+  width: 36px; height: 36px;
+  background: #c0e880;
+  color: var(--green);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+  font-weight: 900;
+  flex-shrink: 0;
+  font-family: 'Cinzel', serif;
+}
+
+.step-text {
+  font-size: 13px;
+  color: #e0f8c0;
+  line-height: 1.5;
+}
+
+.step-text strong { color: #fff; }
+
+/* ── TRUST ── */
+.trust {
+  background: var(--cream);
+  padding: 36px 24px;
+}
+
+.trust h2 {
+  font-family: 'Cinzel', serif;
+  font-size: 18px;
+  color: var(--green);
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.trust-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.trust-card {
+  background: var(--green);
+  border-radius: 12px;
+  padding: 18px 14px;
+  text-align: center;
+}
+
+.trust-card .t-icon { font-size: 26px; display: block; margin-bottom: 6px; }
+.trust-card .t-title { font-size: 13px; font-weight: 700; color: #d0f090; }
+.trust-card .t-desc { font-size: 10px; color: #8ac060; margin-top: 3px; line-height: 1.4; }
+
+/* ── ORDER CTA ── */
+.order {
+  background: linear-gradient(160deg, #0e1f08, #1e4010);
+  padding: 40px 24px;
+  text-align: center;
+}
+
+.order h2 {
+  font-family: 'Cinzel', serif;
+  font-size: 22px;
+  color: #fff;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+
+.order-sub {
+  font-size: 13px;
+  color: #8ac060;
+  margin-bottom: 28px;
+  line-height: 1.6;
+}
+
+.price-box {
+  background: rgba(120,200,40,0.1);
+  border: 1.5px solid rgba(120,200,40,0.35);
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 24px;
+}
+
+.price-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.price-label { font-size: 13px; color: #8ac060; }
+.price-value { font-family: 'Cinzel', serif; font-size: 22px; color: #d0f090; font-weight: 900; }
+
+.price-divider { height: 1px; background: rgba(120,200,40,0.2); margin: 12px 0; }
+
+.trial-note {
+  font-size: 11px;
+  color: #6a9a50;
+  font-style: italic;
+}
+
+.cta-btn {
+  display: block;
+  width: 100%;
+  background: linear-gradient(135deg, #5ab020, #7ad040);
+  color: #fff;
+  font-family: 'Lato', sans-serif;
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  padding: 18px;
+  border-radius: 50px;
+  text-decoration: none;
+  margin-bottom: 14px;
+  box-shadow: 0 8px 24px rgba(90,176,32,0.35);
+  transition: transform 0.2s;
+}
+
+.cta-btn:active { transform: scale(0.97); }
+
+.cta-btn2 {
+  display: block;
+  width: 100%;
+  background: transparent;
+  color: #c0e880;
+  border: 1.5px solid rgba(120,200,40,0.4);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  padding: 16px;
+  border-radius: 50px;
+  text-decoration: none;
+}
+
+/* ── FOOTER ── */
+.footer {
+  background: #060e03;
+  padding: 24px;
+  text-align: center;
+}
+
+.footer-brand {
+  font-family: 'Cinzel', serif;
+  font-size: 16px;
+  color: #4a7a2a;
+  letter-spacing: 3px;
+  margin-bottom: 8px;
+}
+
+.footer-text {
+  font-size: 10px;
+  color: #3a5a2a;
+  line-height: 1.7;
+}
+
+.footer-fssai {
+  display: inline-block;
+  background: rgba(120,200,40,0.1);
+  border: 1px solid rgba(120,200,40,0.2);
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 9px;
+  color: #6a9a50;
+  margin-top: 10px;
+  letter-spacing: 1px;
+}
+
+/* pulse animation on CTA */
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 8px 24px rgba(90,176,32,0.35); }
+  50% { box-shadow: 0 8px 36px rgba(90,176,32,0.6); }
+}
+.cta-btn { animation: pulse 2s infinite; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-hindi">शक्तिबाण</div>
+  <div class="hero-brand">SHAKTIBARD</div>
+  <span class="hero-arrow">🏹</span>
+  <div class="hero-sub">Minted Digestive Blend</div>
+  <div class="hero-tagline">Ancient Spices · Modern Gut Health</div>
+</section>
+
+<!-- PROBLEM -->
+<section class="problem">
+  <h2>Yeh Problems Familiar Hain? 🤔</h2>
+  <div class="problem-grid">
+    <div class="problem-card">
+      <span class="icon">😮‍💨</span>
+      <div class="label">Gas & Bloating</div>
+      <div class="desc">Khana khane ke baad pet phoolna</div>
+    </div>
+    <div class="problem-card">
+      <span class="icon">🔥</span>
+      <div class="label">Acidity</div>
+      <div class="desc">Seene mein jalan, khatta aana</div>
+    </div>
+    <div class="problem-card">
+      <span class="icon">😴</span>
+      <div class="label">Heavy Feeling</div>
+      <div class="desc">Khaane ke baad bhaari pan</div>
+    </div>
+    <div class="problem-card">
+      <span class="icon">😣</span>
+      <div class="label">Indigestion</div>
+      <div class="desc">Khana theek se na pachna</div>
+    </div>
+  </div>
+  <p class="problem-note">Shaktibard inhi ke liye bana hai 🏹</p>
+</section>
+
+<!-- BENEFITS -->
+<section class="benefits">
+  <h2>Benefits 🌿</h2>
+
+  <div class="benefit-item">
+    <div class="benefit-icon">💨</div>
+    <div>
+      <div class="benefit-title">Gas & Bloating Instant Relief</div>
+      <div class="benefit-desc">Hing aur ajwain ki natural power se gas turant baahar, bloating khatam</div>
+    </div>
+  </div>
+
+  <div class="benefit-item">
+    <div class="benefit-icon">🔥</div>
+    <div>
+      <div class="benefit-title">Acidity Control</div>
+      <div class="benefit-desc">Kala namak pH balance karta hai — seene ki jalan mein quick relief</div>
+    </div>
+  </div>
+
+  <div class="benefit-item">
+    <div class="benefit-icon">⚡</div>
+    <div>
+      <div class="benefit-title">Digestion Boost</div>
+      <div class="benefit-desc">Jeera digestive enzymes activate karta hai — khana jaldi pachta hai</div>
+    </div>
+  </div>
+
+  <div class="benefit-item">
+    <div class="benefit-icon">🌬️</div>
+    <div>
+      <div class="benefit-title">Fresh Breath</div>
+      <div class="benefit-desc">Pudina extract — khana khane ke baad mouth freshener ka kaam bhi karta hai</div>
+    </div>
+  </div>
+
+  <div class="benefit-item">
+    <div class="benefit-icon">🌿</div>
+    <div>
+      <div class="benefit-title">100% Natural</div>
+      <div class="benefit-desc">Koi chemical nahi, koi preservative nahi — sirf 7 pure Ayurvedic spices</div>
+    </div>
+  </div>
+</section>
+
+<!-- INGREDIENTS -->
+<section class="ingredients">
+  <h2>7 Natural Ingredients</h2>
+  <p class="ingredients-sub">Har cheez nature se — kuch bhi artificial nahi</p>
+  <div class="ingredient-grid">
+    <div class="ingredient-card">
+      <div class="num">1</div>
+      <div><div class="name">Black Salt</div><div class="hindi">कला नमक</div></div>
+    </div>
+    <div class="ingredient-card">
+      <div class="num">2</div>
+      <div><div class="name">Lahori Salt</div><div class="hindi">लाहोरी नमक</div></div>
+    </div>
+    <div class="ingredient-card">
+      <div class="num">3</div>
+      <div><div class="name">Cumin Seeds</div><div class="hindi">जीरा</div></div>
+    </div>
+    <div class="ingredient-card">
+      <div class="num">4</div>
+      <div><div class="name">Black Pepper</div><div class="hindi">काली मिर्च</div></div>
+    </div>
+    <div class="ingredient-card">
+      <div class="num">5</div>
+      <div><div class="name">Asafoetida</div><div class="hindi">हींग</div></div>
+    </div>
+    <div class="ingredient-card">
+      <div class="num">6</div>
+      <div><div class="name">Peppermint</div><div class="hindi">पुदीना</div></div>
+    </div>
+    <div class="ingredient-card">
+      <div class="num">7</div>
+      <div><div class="name">Amm. Chloride</div><div class="hindi">नौसादर</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW TO USE -->
+<section class="howto">
+  <h2>How To Use</h2>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-text"><strong>Khana khao</strong> — apna favourite meal enjoy karo</div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-text"><strong>½ teaspoon (2g)</strong> Shaktibard lo</div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-text"><strong>Seedha le sakte ho</strong></div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-text"><strong>5-10 min mein</strong> bloating, gas, acidity — sorted 🏹</div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<section class="trust">
+  <h2>Why Trust Us?</h2>
+  <div class="trust-grid">
+    <div class="trust-card">
+      <span class="t-icon">🏛️</span>
+      <div class="t-title">FSSAI Certified</div>
+      <div class="t-desc">Govt. approved — safe for daily use</div>
+    </div>
+    <div class="trust-card">
+      <span class="t-icon">🌿</span>
+      <div class="t-title">100% Natural</div>
+      <div class="t-desc">Zero chemicals, zero preservatives</div>
+    </div>
+    <div class="trust-card">
+      <span class="t-icon">🏹</span>
+      <div class="t-title">Handcrafted</div>
+      <div class="t-desc">Baba ka 20+ saal ka experience</div>
+    </div>
+    <div class="trust-card">
+      <span class="t-icon">📍</span>
+      <div class="t-title">Made in India</div>
+      <div class="t-desc">Kasganj, UP — pure desi recipe</div>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER CTA -->
+<section class="order">
+  <h2>Order Now 🏹</h2>
+  <p class="order-sub">
+    Pehle try karo — phir decide karo.<br>
+    Trial pack sirf ₹49 shipping mein!
+  </p>
+
+  <div class="price-box">
+    <div class="price-row">
+      <span class="price-label">Trial Pack (10gm)</span>
+      <span class="price-value">FREE</span>
+    </div>
+    <div class="price-row">
+      <span class="price-label">Shipping</span>
+      <span class="price-value">₹49</span>
+    </div>
+    <div class="price-divider"></div>
+    <div class="price-row">
+      <span class="price-label">Full Pack (20gm) X 6pcs</span>
+      <span class="price-value">₹240</span>
+    </div>
+    <p class="trial-note">* Trial customers ko full pack pe free shipping 🎁</p>
+  </div>
+
+  <!-- REPLACE THESE LINKS WITH YOUR ACTUAL WHATSAPP NUMBER -->
+  <a class="cta-btn" href="https://wa.me/919870768228?text=Hi!%20I%20want%20to%20order%20Shaktibard%20Trial%20Pack%20%F0%9F%8F%B9">
+    📩 ORDER ON WHATSAPP
+  </a>
+  <a class="cta-btn2" href="https://instagram.com/shaktibard.official">
+    Follow on Instagram
+  </a>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-brand">SHAKTIBARD</div>
+  <div class="footer-text">
+    Manufactured & Marketed by<br>
+    HARI OM FOOD & CHEMICALS<br>
+    Mori, Sahawar, Kasganj, UP — 207245<br>
+    +91 9870768228
+  </div>
+  <div class="footer-fssai">FSSAI LICENSE: 22725141000071</div>
+</footer>
+
+</body>
+</html>
